@@ -16,7 +16,7 @@ The panel is made up of four stacked layers (bottom to top):
 
 | Layer                       | Description                                                                                                                                         |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Electronics compartment** | Enclosed box that houses the controller and wiring. Has configurable holes for cable routing.                                                       |
+| **Electronics compartment** | Frame that houses the controller and wiring. The top third of the back is solid and has two keyholes to hang the panel. The rest of the back is open, so you can reach the electronics. |
 | **Back plate**              | Holds the LED strips in cutout channels. Wiring holes at each end let strips bend down into the compartment.                                        |
 | **Spacer**                  | Grid of walls that separates each LED into its own cell, preventing light bleed. Alignment keys on the edge walls slot into the back plate cutouts. |
 | **Top plate**               | The visible face. Black grid padding with raised white pixel diffuser boxes. Printed in two materials.                                              |
@@ -77,8 +77,30 @@ Output STL files are placed in `build/`:
 | `top_plate_pixels.stl`  | Transparent filament |
 | `spacer.stl`            | Black filament       |
 | `back_plate.stl`        | Black filament       |
-| `compartment.stl`       | Black filament       |
+| `compartment_open.stl`     | Black filament       |
+| `compartment_2_closed.stl` | Black filament       |
+| `compartment_1_closed.stl` | Black filament       |
+| `template.stl`          | Any color            |
 | `jig.stl`               | Any color (reusable) |
+
+## Electronics compartment variants
+
+Print one of the three compartments. Each has windows in its open walls, so cables are easy to route:
+
+| File                       | Closed walls   |
+| -------------------------- | -------------- |
+| `compartment_open.stl`     | None           |
+| `compartment_2_closed.stl` | Top and bottom |
+| `compartment_1_closed.stl` | Top            |
+
+## Hanging the panel
+
+1. Draw a level line on the wall where the top edge of the panel must go.
+2. Put the top edge of `template.stl` on that line. The notch marks the center of the panel.
+3. Drill through the two pilot holes and put in the screws. Keep approximately 3 mm between the wall and the bottom of each screw head, because the back is 2 mm thick.
+4. Put the wide part of the keyholes over the screw heads and let the panel drop down onto the screws.
+
+Because the template and the keyholes use the same positions, the panel hangs level when the line is level.
 
 ## Gluing jig
 

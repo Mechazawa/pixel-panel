@@ -20,7 +20,10 @@ TARGETS := \
 	$(BUILD_DIR)/top_plate_pixels.stl \
 	$(BUILD_DIR)/spacer.stl \
 	$(BUILD_DIR)/back_plate.stl \
-	$(BUILD_DIR)/compartment.stl \
+	$(BUILD_DIR)/compartment_open.stl \
+	$(BUILD_DIR)/compartment_2_closed.stl \
+	$(BUILD_DIR)/compartment_1_closed.stl \
+	$(BUILD_DIR)/template.stl \
 	$(BUILD_DIR)/jig.stl
 
 all: $(TARGETS)
@@ -42,7 +45,17 @@ $(BUILD_DIR)/spacer.stl: src/spacer.scad config.scad | $(BUILD_DIR)
 $(BUILD_DIR)/back_plate.stl: src/back_plate.scad config.scad | $(BUILD_DIR)
 	"$(OPENSCAD)" -o $@ $(OVERRIDES) $<
 
-$(BUILD_DIR)/compartment.stl: src/compartment.scad config.scad | $(BUILD_DIR)
+# Open sides in order: bottom, left, right, top
+$(BUILD_DIR)/compartment_open.stl: src/compartment.scad config.scad | $(BUILD_DIR)
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[true,true,true,true]' $<
+
+$(BUILD_DIR)/compartment_2_closed.stl: src/compartment.scad config.scad | $(BUILD_DIR)
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[false,true,true,false]' $<
+
+$(BUILD_DIR)/compartment_1_closed.stl: src/compartment.scad config.scad | $(BUILD_DIR)
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[true,true,true,false]' $<
+
+$(BUILD_DIR)/template.stl: src/template.scad config.scad | $(BUILD_DIR)
 	"$(OPENSCAD)" -o $@ $(OVERRIDES) $<
 
 $(BUILD_DIR)/jig.stl: src/jig.scad config.scad | $(BUILD_DIR)

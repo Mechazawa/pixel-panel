@@ -30,13 +30,28 @@ spacerKeyWidth = ledStripWidth - 0.2;
 compartmentHeight = 15.0;
 compartmentWall = spacerWall;
 compartmentBaseHeight = 2.0;
-compartmentHoles = [
-  // width, height
-  [10, 9], // Bottom
-  [0, 0], // Left
-  [0, 0], // Right
-  [0, 0], // Top
-];
+// Open walls get windows, closed walls stay solid. Order: bottom, left, right, top.
+compartmentOpenSides = [true, true, true, false];
+compartmentRim = 6.0; // Solid border kept around the base cutout and at the window ends
+compartmentLip = 2.0; // Wall strip kept above the windows, glued to the back plate
+compartmentWindowMaxSpan = 50.0; // Longer walls get extra posts, so the lip bridge stays printable
+compartmentPostWidth = 4.0;
+compartmentWindowRadius = 3.0; // Must stay below half the window height
+
+// Wall mount: the top part of the base stays solid and holds two keyholes
+compartmentSolidFraction = 1 / 3;
+keyholeHeadDiameter = 9.0;
+keyholeShankDiameter = 4.5;
+keyholeSlotLength = 9.0; // Distance the panel drops from the wide hole to the seated position
+keyholeInsetFraction = 1 / 4; // Keyhole distance from each side, as a fraction of the panel width
+// Seated screw centres, shared with the drill template. The slot points up, so the panel drops onto the screws.
+keyholeSeatXs = [countX * cellSize * keyholeInsetFraction, countX * cellSize * (1 - keyholeInsetFraction)];
+keyholeSeatFromTop = countY * cellSize * compartmentSolidFraction / 2 - keyholeSlotLength / 2;
+
+// Drill template for the keyholes
+templateHeight = 1.2;
+templatePilotHole = 2.5;
+templateMargin = 15.0;
 
 // Gluing jig
 jigClearance = 0.3;
