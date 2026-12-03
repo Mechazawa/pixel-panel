@@ -14,12 +14,12 @@ A 3D-printable pixel art display powered by WS2812B (NeoPixel) LED strips and [W
 
 The panel is made up of four stacked layers (bottom to top):
 
-| Layer                       | Description                                                                                                                                         |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layer                       | Description                                                                                                                                                                             |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Electronics compartment** | Frame that houses the controller and wiring. The top third of the back is solid and has two keyholes to hang the panel. The rest of the back is open, so you can reach the electronics. |
-| **Back plate**              | Holds the LED strips in cutout channels. Wiring holes at each end let strips bend down into the compartment.                                        |
-| **Spacer**                  | Grid of walls that separates each LED into its own cell, preventing light bleed. Alignment keys on the edge walls slot into the back plate cutouts. |
-| **Top plate**               | The visible face. Black grid padding with raised white pixel diffuser boxes. Printed in two materials.                                              |
+| **Back plate**              | Holds the LED strips in cutout channels. Wiring holes at each end let strips bend down into the compartment.                                                                            |
+| **Spacer**                  | Grid of walls that separates each LED into its own cell, preventing light bleed. Alignment keys on the edge walls slot into the back plate cutouts.                                     |
+| **Top plate**               | The visible face. Black grid padding with raised white pixel diffuser boxes. Printed in two materials.                                                                                  |
 
 <table>
   <tr>
@@ -65,23 +65,23 @@ Requires [OpenSCAD](https://openscad.org/) installed (via PATH or macOS app bund
 
 ```sh
 make          # Build all STL files
-make render   # Generate the assembly render
+make render   # Generate the assembly and compartment renders
 make clean    # Remove build output
 ```
 
 Output STL files are placed in `build/`:
 
-| File                    | Material             |
-| ----------------------- | -------------------- |
-| `top_plate_padding.stl` | Black filament       |
-| `top_plate_pixels.stl`  | Transparent filament |
-| `spacer.stl`            | Black filament       |
-| `back_plate.stl`        | Black filament       |
+| File                       | Material             |
+| -------------------------- | -------------------- |
+| `top_plate_padding.stl`    | Black filament       |
+| `top_plate_pixels.stl`     | Transparent filament |
+| `spacer.stl`               | Black filament       |
+| `back_plate.stl`           | Black filament       |
 | `compartment_open.stl`     | Black filament       |
 | `compartment_2_closed.stl` | Black filament       |
 | `compartment_1_closed.stl` | Black filament       |
-| `template.stl`          | Any color            |
-| `jig.stl`               | Any color (reusable) |
+| `template.stl`             | Any color            |
+| `jig.stl`                  | Any color (reusable) |
 
 ## Electronics compartment variants
 
@@ -92,6 +92,19 @@ Print one of the three compartments. Each has windows in its open walls, so cabl
 | `compartment_open.stl`     | None           |
 | `compartment_2_closed.stl` | Top and bottom |
 | `compartment_1_closed.stl` | Top            |
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/compartment_open.png" alt="Compartment with all walls open, seen from the back" width="250"></td>
+    <td align="center"><img src="docs/compartment_2_closed.png" alt="Compartment with top and bottom walls closed, seen from the back" width="250"></td>
+    <td align="center"><img src="docs/compartment_1_closed.png" alt="Compartment with the top wall closed, seen from the back" width="250"></td>
+  </tr>
+  <tr>
+    <td><em>All walls open</em></td>
+    <td><em>Top and bottom closed</em></td>
+    <td><em>Top closed</em></td>
+  </tr>
+</table>
 
 ## Hanging the panel
 

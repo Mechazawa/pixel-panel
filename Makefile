@@ -28,7 +28,9 @@ TARGETS := \
 
 all: $(TARGETS)
 
-render: $(BUILD_DIR)/render.png
+COMPARTMENT_RENDERS := $(foreach v,open 2_closed 1_closed,$(BUILD_DIR)/compartment_$(v).png)
+
+render: $(BUILD_DIR)/render.png $(COMPARTMENT_RENDERS)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -46,14 +48,17 @@ $(BUILD_DIR)/back_plate.stl: src/back_plate.scad config.scad | $(BUILD_DIR)
 	"$(OPENSCAD)" -o $@ $(OVERRIDES) $<
 
 # Open sides in order: bottom, left, right, top
-$(BUILD_DIR)/compartment_open.stl: src/compartment.scad config.scad | $(BUILD_DIR)
-	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[true,true,true,true]' $<
+SIDES_open := [true,true,true,true]
+SIDES_2_closed := [false,true,true,false]
+SIDES_1_closed := [true,true,true,false]
 
-$(BUILD_DIR)/compartment_2_closed.stl: src/compartment.scad config.scad | $(BUILD_DIR)
-	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[false,true,true,false]' $<
+$(BUILD_DIR)/compartment_%.stl: src/compartment.scad config.scad | $(BUILD_DIR)
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(SIDES_$*)' $<
 
-$(BUILD_DIR)/compartment_1_closed.stl: src/compartment.scad config.scad | $(BUILD_DIR)
-	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=[true,true,true,false]' $<
+# Seen from the back, with the wall mount strip at the front
+$(BUILD_DIR)/compartment_%.png: src/compartment.scad config.scad | $(BUILD_DIR)
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(SIDES_$*)' --imgsize=900,800 --colorscheme=Tomorrow --autocenter --viewall --camera=0,0,0,235,0,25,0 $<
+	magick $@ -transparent "#F8F8F8" $@
 
 $(BUILD_DIR)/template.stl: src/template.scad config.scad | $(BUILD_DIR)
 	"$(OPENSCAD)" -o $@ $(OVERRIDES) $<
