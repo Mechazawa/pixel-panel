@@ -15,20 +15,24 @@ endif
 
 SCAD_SOURCES := $(wildcard src/*.scad)
 
+# Every variant with no closed wall, one closed wall, or two closed walls
+COMPARTMENT_VARIANTS := open \
+	closed_top closed_bottom closed_left closed_right \
+	closed_top_bottom closed_left_right \
+	closed_top_left closed_top_right closed_bottom_left closed_bottom_right
+
 TARGETS := \
 	$(BUILD_DIR)/top_plate_padding.stl \
 	$(BUILD_DIR)/top_plate_pixels.stl \
 	$(BUILD_DIR)/spacer.stl \
 	$(BUILD_DIR)/back_plate.stl \
-	$(BUILD_DIR)/compartment_open.stl \
-	$(BUILD_DIR)/compartment_2_closed.stl \
-	$(BUILD_DIR)/compartment_1_closed.stl \
+	$(foreach v,$(COMPARTMENT_VARIANTS),$(BUILD_DIR)/compartment_$(v).stl) \
 	$(BUILD_DIR)/template.stl \
 	$(BUILD_DIR)/jig.stl
 
 all: $(TARGETS)
 
-COMPARTMENT_RENDERS := $(foreach v,open 2_closed 1_closed,$(BUILD_DIR)/compartment_$(v).png)
+COMPARTMENT_RENDERS := $(foreach v,$(COMPARTMENT_VARIANTS),$(BUILD_DIR)/compartment_$(v).png)
 
 render: $(BUILD_DIR)/render.png $(COMPARTMENT_RENDERS)
 
@@ -47,17 +51,17 @@ $(BUILD_DIR)/spacer.stl: src/spacer.scad config.scad | $(BUILD_DIR)
 $(BUILD_DIR)/back_plate.stl: src/back_plate.scad config.scad | $(BUILD_DIR)
 	"$(OPENSCAD)" -o $@ $(OVERRIDES) $<
 
-# Open sides in order: bottom, left, right, top
-SIDES_open := [true,true,true,true]
-SIDES_2_closed := [false,true,true,false]
-SIDES_1_closed := [true,true,true,false]
+comma := ,
+space := $(subst ,, )
+# Turns a variant name such as closed_top_left into compartmentOpenSides (order: bottom, left, right, top)
+compartment_sides = [$(subst $(space),$(comma),$(foreach side,bottom left right top,$(if $(filter $(side),$(subst _, ,$1)),false,true)))]
 
 $(BUILD_DIR)/compartment_%.stl: src/compartment.scad config.scad | $(BUILD_DIR)
-	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(SIDES_$*)' $<
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(call compartment_sides,$*)' $<
 
 # Seen from the back, with the wall mount strip at the front
 $(BUILD_DIR)/compartment_%.png: src/compartment.scad config.scad | $(BUILD_DIR)
-	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(SIDES_$*)' --imgsize=900,800 --colorscheme=Tomorrow --autocenter --viewall --camera=0,0,0,235,0,25,0 $<
+	"$(OPENSCAD)" -o $@ $(OVERRIDES) -D 'compartmentOpenSides=$(call compartment_sides,$*)' --imgsize=900,800 --colorscheme=Tomorrow --autocenter --viewall --camera=0,0,0,235,0,25,0 $<
 	magick $@ -transparent "#F8F8F8" $@
 
 $(BUILD_DIR)/template.stl: src/template.scad config.scad | $(BUILD_DIR)

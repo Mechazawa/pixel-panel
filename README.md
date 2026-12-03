@@ -77,32 +77,62 @@ Output STL files are placed in `build/`:
 | `top_plate_pixels.stl`     | Transparent filament |
 | `spacer.stl`               | Black filament       |
 | `back_plate.stl`           | Black filament       |
-| `compartment_open.stl`     | Black filament       |
-| `compartment_2_closed.stl` | Black filament       |
-| `compartment_1_closed.stl` | Black filament       |
+| `compartment_*.stl`        | Black filament       |
 | `template.stl`             | Any color            |
 | `jig.stl`                  | Any color (reusable) |
 
 ## Electronics compartment variants
 
-Print one of the three compartments. Each has windows in its open walls, so cables are easy to route:
+Print one of the compartments. Each has windows in its open walls, so cables are easy to route. Top, bottom, left and right are as you see the panel from the front when it hangs on the wall. The renders show the back, so left and right are mirrored in them.
 
-| File                       | Closed walls   |
-| -------------------------- | -------------- |
-| `compartment_open.stl`     | None           |
-| `compartment_2_closed.stl` | Top and bottom |
-| `compartment_1_closed.stl` | Top            |
+| File                                  | Closed walls     |
+| ------------------------------------- | ---------------- |
+| `compartment_open.stl`                | None             |
+| `compartment_closed_top.stl`          | Top              |
+| `compartment_closed_bottom.stl`       | Bottom           |
+| `compartment_closed_left.stl`         | Left             |
+| `compartment_closed_right.stl`        | Right            |
+| `compartment_closed_top_bottom.stl`   | Top and bottom   |
+| `compartment_closed_left_right.stl`   | Left and right   |
+| `compartment_closed_top_left.stl`     | Top and left     |
+| `compartment_closed_top_right.stl`    | Top and right    |
+| `compartment_closed_bottom_left.stl`  | Bottom and left  |
+| `compartment_closed_bottom_right.stl` | Bottom and right |
 
 <table>
   <tr>
-    <td align="center"><img src="docs/compartment_open.png" alt="Compartment with all walls open, seen from the back" width="250"></td>
-    <td align="center"><img src="docs/compartment_2_closed.png" alt="Compartment with top and bottom walls closed, seen from the back" width="250"></td>
-    <td align="center"><img src="docs/compartment_1_closed.png" alt="Compartment with the top wall closed, seen from the back" width="250"></td>
+    <td align="center"><img src="docs/compartment_open.png" alt="Compartment, all walls open, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_top.png" alt="Compartment, top closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_bottom.png" alt="Compartment, bottom closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_left.png" alt="Compartment, left closed, seen from the back" width="200"></td>
   </tr>
   <tr>
     <td><em>All walls open</em></td>
-    <td><em>Top and bottom closed</em></td>
     <td><em>Top closed</em></td>
+    <td><em>Bottom closed</em></td>
+    <td><em>Left closed</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/compartment_closed_right.png" alt="Compartment, right closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_top_bottom.png" alt="Compartment, top and bottom closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_left_right.png" alt="Compartment, left and right closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_top_left.png" alt="Compartment, top and left closed, seen from the back" width="200"></td>
+  </tr>
+  <tr>
+    <td><em>Right closed</em></td>
+    <td><em>Top and bottom closed</em></td>
+    <td><em>Left and right closed</em></td>
+    <td><em>Top and left closed</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/compartment_closed_top_right.png" alt="Compartment, top and right closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_bottom_left.png" alt="Compartment, bottom and left closed, seen from the back" width="200"></td>
+    <td align="center"><img src="docs/compartment_closed_bottom_right.png" alt="Compartment, bottom and right closed, seen from the back" width="200"></td>
+  </tr>
+  <tr>
+    <td><em>Top and right closed</em></td>
+    <td><em>Bottom and left closed</em></td>
+    <td><em>Bottom and right closed</em></td>
   </tr>
 </table>
 
